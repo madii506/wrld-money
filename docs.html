@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>WRLD — docs</title>
+<meta name="description" content="How WRLD works: every mechanic, every fee, every currency.">
+<meta name="theme-color" content="#0f1311">
+<link rel="icon" type="image/png" sizes="32x32" href="/fav-32.png">
+<link rel="icon" type="image/png" sizes="64x64" href="/fav-64.png">
+<link rel="apple-touch-icon" href="/fav-180.png">
+<meta property="og:title" content="WRLD — docs">
+<meta property="og:description" content="How WRLD works: every mechanic, every fee, every currency.">
+<meta property="og:image" content="https://wrld-money.vercel.app/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://wrld-money.vercel.app/og.png">
+<link rel="preload" href="/fonts/SpaceGrotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/wrld.css?v=33">
+</head>
+<body>
+<canvas id="rain" aria-hidden="true"></canvas>
+<nav class="nav"><div class="wrap in">
+  <a class="brand" href="/"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="19" y="13" width="38" height="24" rx="4.5" fill="#f2f1ec"/><rect x="8" y="24" width="40" height="25" rx="4.5" fill="#f2f1ec" stroke="#0f1311" stroke-width="3.2"/><circle cx="28" cy="36.5" r="8" fill="#0f1311"/><circle cx="28" cy="36.5" r="4.8" fill="none" stroke="#f2f1ec" stroke-width="1.5"/><ellipse cx="28" cy="36.5" rx="2" ry="4.8" fill="none" stroke="#f2f1ec" stroke-width="1.2"/><path d="M23.2 36.5h9.6" stroke="#f2f1ec" stroke-width="1.2"/><circle cx="13.5" cy="29.5" r="1.7" fill="#0f1311"/><circle cx="42.5" cy="43.5" r="1.7" fill="#0f1311"/></svg>WRLD</a>
+  <div class="links"><a href="/">Markets</a><a href="/#world">Live</a><a href="/#stables">Stablecoins</a><a href="/#map">Map</a><a href="/rates">Rates</a><a href="/reserve">Reserve</a><a href="/docs">Docs</a><a href="/brand">Brand</a><a href="https://x.com/" id="xlink" target="_blank" rel="noopener">X</a><a class="mlaunch" href="/launch">Launch a coin →</a></div>
+  <div class="sp"></div>
+  <button class="srch" id="srch" aria-label="Search currencies and pages"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span>Search</span><kbd>⌘K</kbd></button>
+  <a class="navsol" id="navSol" href="/#world" title="SOL, live from Jupiter"><i></i><b>SOL</b><span>—</span></a>
+  <a class="btn sm nl" href="/launch">Launch</a>
+  <button class="btn sm dark" data-connect>Connect</button>
+  <button class="menu" aria-label="Menu"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M2 5h14M2 9h14M2 13h14" stroke="#f2f1ec" stroke-width="1.6"/></svg></button>
+</div></nav>
+<script src="/assets/rain.js?v=33" defer></script>
+
+<main class="wrap">
+  <div style="padding-top:56px"><span class="eb">Docs</span><h1 style="margin-top:16px;font-size:clamp(40px,5vw,62px)">How WRLD <span>works.</span></h1><p class="lede">Every mechanic and every fee, in one place.</p></div>
+  <div class="docs">
+    <nav class="toc" id="toc">
+      <a href="#overview">Overview</a><a href="#launching">Launching a coin</a><a href="#pairing">Pairing with a currency</a><a href="#curve">Bonding curve &amp; graduation</a><a href="#fees">Trading fees</a><a href="#rounds">Rounds</a><a href="#reserve">The reserve</a><a href="#stablecoins">Stablecoins on Solana</a><a href="#others">Every other currency</a><a href="#rates">Rates</a><a href="#proof">Proof on-chain</a><a href="#api">API</a><a href="#risks">Risks</a>
+    </nav>
+    <article class="doc">
+      <section id="overview"><h2>Overview</h2>
+        <p>WRLD is a launchpad for Raydium LaunchLab coins where every coin is paired with a real currency. Pick one of <b>159</b> when you launch, from the US dollar and the euro to the Nigerian naira, the Turkish lira and the São Tomé dobra.</p>
+        <p>Every fee WRLD earns from your coin goes to that currency's reserve. Eight currencies are bought as their real stablecoins on Solana. Every other currency is held as USDC set aside for it, and counted in its own notes at the day's reference rate.</p>
+        <table class="tbl"><tr><td>Platform</td><td>WRLD on Raydium LaunchLab (SOL pairs, constant-product curve)</td></tr><tr><td>Supply</td><td>1,000,000,000 tokens, 6 decimals; 793.1M sold on the curve</td></tr><tr><td>Graduation</td><td>At 85 SOL raised, liquidity moves to a Raydium CPMM pool</td></tr><tr><td>Fee</td><td>1% of every curve trade, 100% to the currency reserve</td></tr><tr><td>Currencies</td><td>159 (8 held as stablecoins, 151 as USDC set aside)</td></tr></table></section>
+      <section id="launching"><h2>Launching a coin</h2><ol>
+        <li>Open <a class="ext" href="/launch">Launch</a> and connect a Solana wallet (Phantom, Solflare or Backpack).</li>
+        <li>Name and ticker. The image is your currency's note, or an https link to your own image.</li>
+        <li>Pick the currency your coin is paired with. It can't be changed later.</li>
+        <li>Optionally add a dev buy: SOL you spend buying your own coin in the same transaction, so nobody can buy before you (up to 20 SOL).</li>
+        <li>Sign. Your coin is created on Raydium LaunchLab with WRLD as its platform.</li></ol>
+        <p>You pay Solana network and account fees (around 0.02 SOL) plus your dev buy. WRLD charges nothing for launching. Names with slurs are refused and hidden from the board.</p></section>
+      <section id="pairing"><h2>Pairing with a currency</h2><p>The currency is written into your coin's metadata link on-chain (<code>…&amp;c=TRY</code>), so anyone can read it from the chain and nobody can change it. Every fee your coin generates goes to that currency's reserve, so a busy lira coin builds a growing pile of lira, counted in lira.</p></section>
+      <section id="curve"><h2>Bonding curve &amp; graduation</h2><p>Every coin starts on a LaunchLab bonding curve: the price rises as people buy and falls as they sell. When the curve has raised <b>85 SOL</b>, Raydium migrates the coin to a Raydium CPMM pool where trading continues. 90% of that pool's liquidity tokens are burned; 10% are locked with a Raydium fee key held by the reserve wallet.</p></section>
+      <section id="fees"><h2>Trading fees</h2>
+        <table class="tbl"><tr><th>Fee</th><th>Rate</th><th>Goes to</th></tr><tr><td>On the curve: WRLD</td><td>1% of each trade</td><td>The currency reserve</td></tr><tr><td>On the curve: protocol</td><td>0.25% of each trade</td><td>Raydium</td></tr><tr><td>After graduation: pool fee</td><td>set by the Raydium pool</td><td>Liquidity providers, Raydium</td></tr><tr><td>After graduation: fee key</td><td>LP fees on 10% of the pool's liquidity</td><td>The reserve wallet</td></tr></table></section>
+      <section id="rounds"><h2>Rounds</h2><p>LaunchLab pays the 1% from every WRLD coin into one platform vault. WRLD empties it in <b>rounds</b>, run from the WRLD console:</p><ol>
+        <li>Claim the vault into the reserve wallet.</li><li>Read every coin's traded volume from Raydium's launch index and compare it with what its last receipt recorded. Each coin's share of the claim is its share of the new volume.</li>
+        <li>Swap each currency's share through Jupiter: into its stablecoin where one trades on Solana, into USDC everywhere else. If there is no route, or the price impact is over 3%, the share is kept as USDC for that currency.</li>
+        <li>Write a receipt: one on-chain memo per coin with the currency, the coin, the SOL in, the dollar value, the coin's volume at that moment, the token bought and the amount.</li></ol>
+        <p>Every round is a set of ordinary Solana transactions. The <a class="ext" href="/reserve#deposits">reserve page</a> reads the receipts back from the chain.</p></section>
+      <section id="reserve"><h2>The reserve</h2><p>The reserve is one public Solana wallet: the WRLD launchpad's fee wallet. Anyone can check its balances on the <a class="ext" href="/reserve">reserve page</a> or on Solscan. Stablecoins sit in it as tokens. Dollars set aside for other currencies sit in it as USDC; the receipts say which currency each dollar belongs to, so the per-currency reserves add up to the wallet's USDC balance.</p></section>
+      <section id="stablecoins"><h2>Stablecoins on Solana</h2><p>Checked on Jupiter's token list. Liquidity for some is thin; small rounds swap fine, large ones fall back to USDC.</p>
+        <table class="tbl" id="stTbl"><tr><th>Currency</th><th>Token</th><th>Issuer</th></tr></table></section>
+      <section id="others"><h2>Every other currency</h2><p>Most currencies don't have a tradable token on Solana yet. Their reserves are USDC set aside, shown in the currency's own notes at the day's reference rate: $1,000 set aside for the lira at 50.77 reads as 50,770 TRY. When a real stablecoin for a currency arrives on Solana, its USDC can be swapped into it.</p></section>
+      <section id="rates"><h2>Rates</h2><p>Reference rates come from <b>open.er-api.com</b>, refreshed once a day, for all 159 currencies against the US dollar. The same rate is used on every page. They are reference rates, not trading prices: what a round actually buys is what Jupiter returns.</p></section>
+      <section id="proof"><h2>Proof on-chain</h2><ul><li>Every launch and every receipt sends 0 SOL to the WRLD tag address <code id="tag">4eBZ1iLgh7f4CtsKomdX2P31v1p4Jj7isH7dEe9C2uv4</code>, so its history lists all of them.</li><li>Receipts are memos: <code>wrld:s:&lt;CODE&gt;:&lt;mint&gt;:&lt;lamports&gt;:&lt;usd cents&gt;:&lt;volume cents&gt;:&lt;token&gt;:&lt;amount&gt;</code>.</li><li>Balances are read live from the chain, never from a database.</li></ul></section>
+      <section id="api"><h2>API</h2><p>Everything on the site comes from one endpoint, free to read:</p>
+        <table class="tbl"><tr><td><code>/api/wrld?a=registry</code></td><td>159 currencies, names, symbols, regions, how each is held, today's rate</td></tr><tr><td><code>/api/wrld?a=coins</code></td><td>Coins launched on WRLD, read from Raydium's launch index</td></tr><tr><td><code>/api/wrld?a=coin&amp;m=</code></td><td>One coin</td></tr><tr><td><code>/api/wrld?a=reserve</code></td><td>The reserve wallet, its tokens and every currency's share</td></tr><tr><td><code>/api/wrld?a=history</code></td><td>Every receipt, read back from the tag's history</td></tr><tr><td><code>/api/wrld?a=t</code></td><td>A coin's token metadata (the currency is in the link)</td></tr></table></section>
+      <section id="risks"><h2>Risks</h2><ul><li>Memecoins are highly volatile and most go to zero. Only spend what you can afford to lose.</li><li>The reserve is not a claim on anything: holding a coin doesn't give you a share of it.</li><li>Stablecoins depend on their issuers (Circle, VNX, StraitsX, Transfero and others) and can be paused. USDC depends on Circle.</li><li>Reference rates are daily and can differ from what you'd get at a bank or exchange.</li><li>Rounds are run by hand from the console, so fees can wait in LaunchLab's vault between rounds.</li><li>WRLD is independent and not affiliated with Raydium, Jupiter or any issuer. Smart contracts and third-party services can fail.</li></ul></section>
+    </article>
+  </div>
+</main>
+<script src="/assets/wrld.js?v=33"></script>
+<script>
+(() => { const { $, $$, esc, registry, note } = W;
+  registry().then(reg => { $('#stTbl').innerHTML += reg.currencies.filter(c => c.held).map(c => `<tr><td><div class="cur"><img src="${note(c.code)}" alt="" style="width:30px;height:30px">${esc(c.name)}</div></td><td><a class="ext" href="https://solscan.io/token/${c.held.mint}" target="_blank" rel="noopener">${esc(c.held.symbol)} ↗</a></td><td>${esc(c.held.issuer)}</td></tr>`).join(''); });
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) $$('#toc a').forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id)); }), { rootMargin: '-30% 0px -60% 0px' });
+  $$('.doc section').forEach(s => io.observe(s)); })();
+</script>
+</body>
+</html>

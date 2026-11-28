@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Console · WRLD</title>
+<meta name="description" content="Run the WRLD reserve: open the launchpad, claim fees, run a round.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0f1311">
+<link rel="icon" type="image/png" sizes="32x32" href="/fav-32.png">
+<link rel="icon" type="image/png" sizes="64x64" href="/fav-64.png">
+<link rel="apple-touch-icon" href="/fav-180.png">
+<meta property="og:title" content="Console · WRLD">
+<meta property="og:description" content="Run the WRLD reserve: open the launchpad, claim fees, run a round.">
+<meta property="og:image" content="https://wrld-money.vercel.app/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://wrld-money.vercel.app/og.png">
+<link rel="preload" href="/fonts/SpaceGrotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/wrld.css?v=33">
+</head>
+<body>
+<canvas id="rain" aria-hidden="true"></canvas>
+<nav class="nav"><div class="wrap in">
+  <a class="brand" href="/"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="19" y="13" width="38" height="24" rx="4.5" fill="#f2f1ec"/><rect x="8" y="24" width="40" height="25" rx="4.5" fill="#f2f1ec" stroke="#0f1311" stroke-width="3.2"/><circle cx="28" cy="36.5" r="8" fill="#0f1311"/><circle cx="28" cy="36.5" r="4.8" fill="none" stroke="#f2f1ec" stroke-width="1.5"/><ellipse cx="28" cy="36.5" rx="2" ry="4.8" fill="none" stroke="#f2f1ec" stroke-width="1.2"/><path d="M23.2 36.5h9.6" stroke="#f2f1ec" stroke-width="1.2"/><circle cx="13.5" cy="29.5" r="1.7" fill="#0f1311"/><circle cx="42.5" cy="43.5" r="1.7" fill="#0f1311"/></svg>WRLD</a>
+  <div class="links"><a href="/">Markets</a><a href="/#world">Live</a><a href="/#stables">Stablecoins</a><a href="/#map">Map</a><a href="/rates">Rates</a><a href="/reserve">Reserve</a><a href="/docs">Docs</a><a href="/brand">Brand</a><a href="https://x.com/" id="xlink" target="_blank" rel="noopener">X</a><a class="mlaunch" href="/launch">Launch a coin →</a></div>
+  <div class="sp"></div>
+  <button class="srch" id="srch" aria-label="Search currencies and pages"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span>Search</span><kbd>⌘K</kbd></button>
+  <a class="navsol" id="navSol" href="/#world" title="SOL, live from Jupiter"><i></i><b>SOL</b><span>—</span></a>
+  <a class="btn sm nl" href="/launch">Launch</a>
+  <button class="btn sm dark" data-connect>Connect</button>
+  <button class="menu" aria-label="Menu"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M2 5h14M2 9h14M2 13h14" stroke="#f2f1ec" stroke-width="1.6"/></svg></button>
+</div></nav>
+<script src="/assets/rain.js?v=33" defer></script>
+
+<main class="wrap" style="max-width:980px;padding:56px 0 120px">
+  <span class="eb">Console · for the wallet that runs the reserve</span>
+  <h1 style="margin-top:16px;font-size:clamp(38px,5vw,58px)">Run the <span>reserve.</span></h1>
+  <p class="lede">Every step is a transaction you sign in your own wallet. The wallet that opens the WRLD launchpad is the reserve: LaunchLab pays the 1% from every coin to it when it claims, and each round swaps it into the coins' currencies.</p>
+  <div class="card box" style="margin-top:26px"><div class="bh"><span class="n">1</span><b>Open the WRLD launchpad</b></div>
+    <p class="bs">One transaction makes the WRLD platform on Raydium LaunchLab: 1% of every curve trade to this wallet, no creator fee, and at graduation 90% of the LP burned and 10% locked with a Raydium fee key. Then set its address as <code>WRLD_PAD</code> in Vercel so the site opens the launcher.</p>
+    <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-left:40px"><button class="btn" id="padBtn">Open the launchpad</button><span class="mono" id="padInfo" style="color:var(--mute);font-size:13px">connect a wallet</span></div><div class="stat" id="padStat" style="margin-left:40px"></div></div>
+  <div class="card box"><div class="bh"><span class="n">2</span><b>Claim the fees</b></div><p class="bs">Moves what every coin has paid from LaunchLab's vault to this wallet.</p>
+    <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-left:40px"><button class="btn dark" id="claimBtn">Claim</button><span class="mono" id="vaultInfo" style="color:var(--mute);font-size:13px"></span></div><div class="stat" id="claimStat" style="margin-left:40px"></div></div>
+  <div class="card box"><div class="bh"><span class="n">3</span><b>Run a round</b></div><p class="bs">Splits SOL between coins by the volume each traded since its last receipt, swaps each currency's share through Jupiter (its stablecoin, or USDC when there's none or the price impact is over 3%), then writes one receipt memo per coin.</p>
+    <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-left:40px"><div class="pref" style="width:200px"><input class="inp" id="spend" type="number" min="0" step="0.01" placeholder="SOL to stack"><span style="padding:0 14px 0 0">SOL</span></div><button class="btn dark" id="planBtn">Plan</button><button class="btn" id="runBtn" disabled>Swap and record</button></div>
+    <div id="plan" style="margin:14px 0 0 40px"></div><div class="stat" id="runStat" style="margin-left:40px"></div></div>
+</main>
+<script src="/assets/web3.min.js"></script>
+<script src="/assets/wrld.js?v=33"></script>
+<script src="/assets/console.js?v=33"></script>
+</body>
+</html>

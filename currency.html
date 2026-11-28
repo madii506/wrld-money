@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Currency · WRLD</title>
+<meta name="description" content="One of the 159 currencies on WRLD: today's rate, a year against the dollar, how its reserve is held, and what pairing a coin with it stacks.">
+<meta name="theme-color" content="#0f1311">
+<link rel="icon" type="image/png" sizes="32x32" href="/fav-32.png">
+<link rel="icon" type="image/png" sizes="64x64" href="/fav-64.png">
+<link rel="apple-touch-icon" href="/fav-180.png">
+<meta property="og:title" content="Currency · WRLD">
+<meta property="og:description" content="One of the 159 currencies on WRLD: today's rate, a year against the dollar, how its reserve is held, and what pairing a coin with it stacks.">
+<meta property="og:image" content="https://wrld-money.vercel.app/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://wrld-money.vercel.app/og.png">
+<link rel="preload" href="/fonts/SpaceGrotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/wrld.css?v=33">
+</head>
+<body>
+<canvas id="rain" aria-hidden="true"></canvas>
+<nav class="nav"><div class="wrap in">
+  <a class="brand" href="/"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="19" y="13" width="38" height="24" rx="4.5" fill="#f2f1ec"/><rect x="8" y="24" width="40" height="25" rx="4.5" fill="#f2f1ec" stroke="#0f1311" stroke-width="3.2"/><circle cx="28" cy="36.5" r="8" fill="#0f1311"/><circle cx="28" cy="36.5" r="4.8" fill="none" stroke="#f2f1ec" stroke-width="1.5"/><ellipse cx="28" cy="36.5" rx="2" ry="4.8" fill="none" stroke="#f2f1ec" stroke-width="1.2"/><path d="M23.2 36.5h9.6" stroke="#f2f1ec" stroke-width="1.2"/><circle cx="13.5" cy="29.5" r="1.7" fill="#0f1311"/><circle cx="42.5" cy="43.5" r="1.7" fill="#0f1311"/></svg>WRLD</a>
+  <div class="links"><a href="/">Markets</a><a href="/#world">Live</a><a href="/#stables">Stablecoins</a><a href="/#map">Map</a><a href="/rates">Rates</a><a href="/reserve">Reserve</a><a href="/docs">Docs</a><a href="/brand">Brand</a><a href="https://x.com/" id="xlink" target="_blank" rel="noopener">X</a><a class="mlaunch" href="/launch">Launch a coin →</a></div>
+  <div class="sp"></div>
+  <button class="srch" id="srch" aria-label="Search currencies and pages"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span>Search</span><kbd>⌘K</kbd></button>
+  <a class="navsol" id="navSol" href="/#world" title="SOL, live from Jupiter"><i></i><b>SOL</b><span>—</span></a>
+  <a class="btn sm nl" href="/launch">Launch</a>
+  <button class="btn sm dark" data-connect>Connect</button>
+  <button class="menu" aria-label="Menu"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M2 5h14M2 9h14M2 13h14" stroke="#f2f1ec" stroke-width="1.6"/></svg></button>
+</div></nav>
+<script src="/assets/rain.js?v=33" defer></script>
+
+<main class="wrap cx" style="padding-bottom:110px">
+  <section class="cxh">
+    <div class="cxl">
+      <span class="eb"><i class="dot"></i><span id="cReg">Currency</span></span>
+      <h1 id="cName">&nbsp;</h1>
+      <div class="cxrate"><span class="mono">1 USD =</span><div class="flapline" id="cRate"></div><div class="flapline cc" id="cCode"></div></div>
+      <p class="lede" id="cSub">&nbsp;</p>
+      <div class="acts"><a class="btn" id="cLaunch" href="/launch">Launch a coin on it <span class="ar">→</span></a><a class="btn dark" href="/rates">Every rate</a></div>
+    </div>
+    <div class="cxr"><div class="cxnote"><img id="cNote" alt=""></div>
+      <div class="cxnav"><a id="cPrev" href="/currency"><span>←</span><b></b></a><a id="cNext" href="/currency"><b></b><span>→</span></a></div></div>
+  </section>
+
+  <div class="cxs">
+    <div class="card cxk rv"><span class="eb">1 SOL =</span><b id="kSol">—</b><small id="kSolS">live from Jupiter</small></div>
+    <div class="card cxk rv" style="--d:1"><span class="eb">Held as</span><b id="kHeld">—</b><small id="kHeldS">&nbsp;</small></div>
+    <div class="card cxk rv" style="--d:2"><span class="eb">In the reserve</span><b id="kRes">—</b><small id="kResS">reading the chain…</small></div>
+    <div class="card cxk rv" style="--d:3"><span class="eb">Coins paired</span><b id="kCoins">—</b><small id="kCoinsS">&nbsp;</small></div>
+  </div>
+
+  <section class="sec" id="year"><div class="head"><div><span class="eb">One year</span><h2 style="margin-top:12px;font-size:clamp(28px,3.4vw,40px)" id="yH">Against <span>the dollar.</span></h2></div><span class="wbig" id="yBig"></span></div>
+    <div class="card wchart rv" id="yCard"><p class="wsay" id="ySay">Reading a year of rates…</p><div class="wplot"><svg class="wsvg" id="ySvg" viewBox="0 0 800 260" preserveAspectRatio="none" aria-hidden="true"></svg><div class="wx" id="yX"></div></div><div class="wsrc mono" id="ySrc"></div></div></section>
+
+  <section class="sec" id="token" hidden><div class="head"><div><span class="eb">Real money on Solana</span><h2 style="margin-top:12px;font-size:clamp(28px,3.4vw,40px)" id="tH">Held <span>for real.</span></h2><p id="tP"></p></div><span class="lchip" id="tChip"></span></div>
+    <div class="cxt card rv" id="tGrid"></div></section>
+
+  <section class="sec" id="stack"><div class="head"><div><span class="eb">Pair it</span><h2 style="margin-top:12px;font-size:clamp(28px,3.4vw,40px)" id="sH">Watch it <span>stack.</span></h2><p>Pick a trading volume. This is what 1% of it puts in the reserve, at today's rate.</p></div></div>
+    <div class="card cxst rv"><div class="vrow"><span class="eb">Trading volume</span><b id="sVol">$250K</b></div><input class="range" type="range" id="sRange" min="0" max="1000" value="600" aria-label="Trading volume"><div class="vsc mono"><span>$1K</span><span>$10M</span></div>
+      <div class="cxso"><div><span>1% to the reserve</span><b id="sFee">—</b></div><div class="hl"><span>In its notes</span><b id="sLoc">—</b></div></div></div></section>
+
+  <section class="sec" id="more"><div class="head"><div><span class="eb">Neighbours</span><h2 style="margin-top:12px;font-size:clamp(28px,3.4vw,40px)" id="mH">More in <span>the region.</span></h2></div><a class="btn dark sm" href="/rates">All 159 →</a></div>
+    <div class="cxm" id="mGrid"></div></section>
+</main>
+<script src="/assets/wrld.js?v=33"></script>
+<script src="/assets/flap.js?v=33"></script>
+<script src="/assets/live.js?v=33"></script>
+<script src="/assets/currency.js?v=33"></script>
+</body>
+</html>

@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rates · WRLD</title>
+<meta name="description" content="All 159 currencies WRLD pairs with, at today's reference rates, with a converter.">
+<meta name="theme-color" content="#0f1311">
+<link rel="icon" type="image/png" sizes="32x32" href="/fav-32.png">
+<link rel="icon" type="image/png" sizes="64x64" href="/fav-64.png">
+<link rel="apple-touch-icon" href="/fav-180.png">
+<meta property="og:title" content="Rates · WRLD">
+<meta property="og:description" content="All 159 currencies WRLD pairs with, at today's reference rates, with a converter.">
+<meta property="og:image" content="https://wrld-money.vercel.app/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://wrld-money.vercel.app/og.png">
+<link rel="preload" href="/fonts/SpaceGrotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/wrld.css?v=33">
+</head>
+<body>
+<canvas id="rain" aria-hidden="true"></canvas>
+<nav class="nav"><div class="wrap in">
+  <a class="brand" href="/"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="19" y="13" width="38" height="24" rx="4.5" fill="#f2f1ec"/><rect x="8" y="24" width="40" height="25" rx="4.5" fill="#f2f1ec" stroke="#0f1311" stroke-width="3.2"/><circle cx="28" cy="36.5" r="8" fill="#0f1311"/><circle cx="28" cy="36.5" r="4.8" fill="none" stroke="#f2f1ec" stroke-width="1.5"/><ellipse cx="28" cy="36.5" rx="2" ry="4.8" fill="none" stroke="#f2f1ec" stroke-width="1.2"/><path d="M23.2 36.5h9.6" stroke="#f2f1ec" stroke-width="1.2"/><circle cx="13.5" cy="29.5" r="1.7" fill="#0f1311"/><circle cx="42.5" cy="43.5" r="1.7" fill="#0f1311"/></svg>WRLD</a>
+  <div class="links"><a href="/">Markets</a><a href="/#world">Live</a><a href="/#stables">Stablecoins</a><a href="/#map">Map</a><a href="/rates">Rates</a><a href="/reserve">Reserve</a><a href="/docs">Docs</a><a href="/brand">Brand</a><a href="https://x.com/" id="xlink" target="_blank" rel="noopener">X</a><a class="mlaunch" href="/launch">Launch a coin →</a></div>
+  <div class="sp"></div>
+  <button class="srch" id="srch" aria-label="Search currencies and pages"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span>Search</span><kbd>⌘K</kbd></button>
+  <a class="navsol" id="navSol" href="/#world" title="SOL, live from Jupiter"><i></i><b>SOL</b><span>—</span></a>
+  <a class="btn sm nl" href="/launch">Launch</a>
+  <button class="btn sm dark" data-connect>Connect</button>
+  <button class="menu" aria-label="Menu"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M2 5h14M2 9h14M2 13h14" stroke="#f2f1ec" stroke-width="1.6"/></svg></button>
+</div></nav>
+<script src="/assets/rain.js?v=33" defer></script>
+
+<main class="wrap" style="padding-bottom:120px">
+  <div style="padding-top:56px"><span class="eb"><i class="dot"></i>Today's reference rates</span>
+    <h1 class="flaphead" style="font-size:clamp(24px,4.4vw,58px)" aria-label="Every rate"><div class="flapline" id="rh1"></div><div class="flapline l2" id="rh2"></div></h1>
+    <p class="lede">Every currency you can pair a coin with, against the US dollar, from open.er-api.com. Reserves on WRLD are counted at these rates. <span id="upd"></span></p>
+    <div class="card solcard rv" id="sol"><span class="eb">1 SOL =</span><div class="solf"><div class="flapline solv"></div><div class="flapline solc"></div></div><div class="solr"><b class="soln">—</b><small class="sols">Asking Jupiter…</small></div></div></div>
+
+  <section class="sec" style="padding-top:50px"><div class="head"><div><span class="eb">Converter</span><h2 style="margin-top:12px;font-size:clamp(28px,3.4vw,40px)">Any amount, <span>any two currencies.</span></h2></div></div>
+    <div class="card conv"><div class="field"><label>Amount</label><input class="inp" id="amt" type="number" value="100" min="0"></div><div></div><div></div>
+      <div class="field"><label>From</label><select class="inp" id="from"></select></div><button class="swap" id="swap" aria-label="Swap">⇄</button><div class="field"><label>To</label><select class="inp" id="to"></select></div>
+      <div style="grid-column:1/-1"><div class="convout" id="cout">—</div></div></div></section>
+
+  <section class="sec" style="padding-top:60px"><div class="head"><div><span class="eb">Your bag</span><h2 style="margin-top:12px;font-size:clamp(28px,3.4vw,40px)">Any Solana coin, <span>in any currency.</span></h2><p>Type a ticker or paste a mint. The price comes live from Jupiter, the currencies from today's rates.</p></div></div>
+    <div class="card bag"><div class="rowb"><div class="field"><label>Coin</label><input class="inp" id="bm" value="SOL" placeholder="a ticker, or paste a mint" autocomplete="off" spellcheck="false"></div><div class="field"><label>Amount</label><input class="inp" id="ba" type="number" value="1" min="0"></div><button class="btn" id="bgo" style="margin-bottom:12px">Price it</button></div>
+      <div class="qp" id="bq" style="border:0;padding-top:4px;margin-top:4px"></div>
+      <div class="res2" id="bres"><div class="tokh"><img id="bimg" alt=""><div><b id="bsym"></b><div class="mono" style="color:var(--mute);font-size:13px" id="bpx"></div></div></div><div class="grid8" id="b8"></div>
+        <div class="field" style="margin-top:16px;max-width:340px"><label>Any currency</label><select class="inp" id="bany"></select></div><div class="convout" id="bout" style="margin-top:6px"></div></div><div class="stat" id="bst"></div></div></section>
+
+  <section class="sec" style="padding-top:60px"><div class="head"><div><span class="eb">One year</span><h2 style="margin-top:12px;font-size:clamp(28px,3.4vw,40px)">The dollar <span>against the world.</span></h2><p>Daily reference rates from the European Central Bank for the 29 currencies it publishes.</p></div></div>
+    <div class="world" id="yr">
+      <div class="card wchart rv"><div class="wtop"><div><span class="eb wcode">USD</span><b class="wn1">A year of the dollar</b></div><span class="wbig">—</span></div><p class="wsay">Reading a year of rates…</p>
+        <div class="wplot"><svg class="wsvg" viewBox="0 0 800 260" preserveAspectRatio="none" aria-hidden="true"></svg><div class="wx"></div></div><div class="wsrc mono"></div></div>
+      <div class="card wlist rv" style="--d:1"><div class="wlh"><span class="eb">12 months vs the dollar</span><div class="seg wseg"><button class="on" data-s="dn">Fell</button><button data-s="up">Rose</button></div></div><div class="wrows"></div></div>
+    </div></section>
+
+  <section class="sec" style="padding-top:60px"><div class="head"><div><span class="eb">The hall of rates</span><h2 style="margin-top:12px;font-size:clamp(28px,3.4vw,40px)">How many notes <span>buy one dollar.</span></h2><p>From the Kuwaiti dinar to the Iranian rial, at today's reference rates.</p></div></div>
+    <div class="hall"><div class="card hallc rv"><span class="eb">Fewest notes per dollar</span><div id="hallTop" style="margin-top:12px"></div></div><div class="card hallc rv" style="--d:1"><span class="eb">Most notes per dollar</span><div id="hallBot" style="margin-top:12px"></div></div></div></section>
+
+  <section class="sec" style="padding-top:60px"><div class="head"><div><span class="eb">The board</span><h2 style="margin-top:12px;font-size:clamp(28px,3.4vw,40px)">159 currencies, <span>one board.</span></h2></div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap"><input class="inp" id="q" placeholder="Search" style="width:200px;height:42px"><div class="seg" id="sortSeg"><button class="on" data-s="name">A–Z</button><button data-s="strong">Fewest per $</button><button data-s="weak">Most per $</button></div></div></div>
+    <div class="tools"><div class="seg" id="regSeg"></div></div>
+    <div class="card dep" style="margin-top:0"><div class="dh"><span></span><span>Currency</span><span>Code</span><span class="r">1 USD =</span><span class="c5">Held as</span><span class="r c6">1 unit =</span><span class="r c7">Launch</span></div><div id="rows"></div></div></section>
+</main>
+<script src="/assets/wrld.js?v=33"></script>
+<script src="/assets/flap.js?v=33"></script>
+<script src="/assets/live.js?v=33"></script>
+<script>
+(() => { const { $, $$, esc, num, rate, note, registry, usd } = W; const REG = ['All', 'Americas', 'Europe', 'Middle East', 'Africa', 'Asia', 'Oceania']; const S = { region: 'All', sort: 'name' };
+  Flap.set($('#rh1'), '159 CURRENCIES', { len: 14, spins: 8, blank: true }); Flap.set($('#rh2'), 'ONE DOLLAR', { len: 14, spins: 8, blank: true });
+  $('#regSeg').innerHTML = REG.map(r => `<button class="${r === 'All' ? 'on' : ''}" data-r="${r}">${r === 'Middle East' ? 'Mid East' : r}</button>`).join('');
+  registry().then(reg => { W.live.sol($('#sol'), reg); W.live.year($('#yr'), reg); W.live.hall($('#hallTop'), $('#hallBot'), reg); });
+  registry().then(reg => {
+    const h = Math.max(1, Math.round((Date.now() - reg.updated) / 3600000)); $('#upd').textContent = reg.updated ? `Updated ${h}h ago.` : '';
+    const opts = reg.currencies.map(c => `<option value="${c.code}">${c.code} · ${esc(c.name)}</option>`).join(''); $('#from').innerHTML = opts; $('#to').innerHTML = opts; $('#from').value = 'USD'; $('#to').value = 'TRY';
+    const conv = () => { const a = +$('#amt').value || 0, f = reg.by[$('#from').value], t = reg.by[$('#to').value]; if (!f.perUsd || !t.perUsd) { $('#cout').textContent = '—'; return; }
+      const v = a / f.perUsd * t.perUsd; $('#cout').innerHTML = `${num(a, 4)} ${f.code} = ${num(v, v >= 100 ? 2 : 6)} ${t.code}<small>1 ${f.code} = ${num(t.perUsd / f.perUsd, 6)} ${t.code} · 1 ${t.code} = ${num(f.perUsd / t.perUsd, 6)} ${f.code}</small>`; };
+    ['#amt', '#from', '#to'].forEach(s => $(s).addEventListener('input', conv)); $('#swap').onclick = () => { const f = $('#from').value; $('#from').value = $('#to').value; $('#to').value = f; conv(); }; conv();
+    const draw = () => { const q = $('#q').value.trim().toLowerCase(); let list = reg.currencies.filter(c => (S.region === 'All' || c.region === S.region) && (!q || c.code.toLowerCase().includes(q) || c.name.toLowerCase().includes(q)));
+      list.sort(S.sort === 'name' ? (a, b) => a.name.localeCompare(b.name) : S.sort === 'strong' ? (a, b) => a.perUsd - b.perUsd : (a, b) => b.perUsd - a.perUsd);
+      $('#rows').innerHTML = list.map(c => `<div class="dr"><img src="${note(c.code)}" alt="" loading="lazy" width="44" height="44"><a class="nm" href="/currency?c=${c.code}" style="color:var(--ink)">${esc(c.name)}</a><span class="cell c3" data-t="${c.code}"></span><span class="cell r c4" data-t="${rate(c.perUsd).padStart(9)}"></span>
+        <span class="c5 st ${c.held ? 'held' : 'open'}">${c.held ? esc(c.held.symbol) : 'USDC SET ASIDE'}</span><span class="r mono c6" style="color:var(--mute)">${c.perUsd ? usd(1 / c.perUsd, 1 / c.perUsd < .01 ? 6 : 4) : '—'}</span><span class="r c7"><a class="ext mono" href="/launch?c=${c.code}">pair →</a></span></div>`).join('') || `<div class="empty" style="margin:16px">Nothing matches.</div>`;
+      // flap each row in as it scrolls into view
+      const io = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; io.unobserve(e.target); $$('.cell', e.target).forEach(cl => Flap.set(cl, cl.dataset.t, { len: cl.dataset.t.length, spins: 4, stagger: 25, blank: true })); }), { rootMargin: '40px' });
+      $$('#rows .dr').forEach(r => io.observe(r)); };
+    $('#q').oninput = draw;
+    $('#regSeg').onclick = e => { const b = e.target.closest('button'); if (!b) return; S.region = b.dataset.r; $$('#regSeg button').forEach(x => x.classList.toggle('on', x === b)); draw(); };
+    $('#sortSeg').onclick = e => { const b = e.target.closest('button'); if (!b) return; S.sort = b.dataset.s; $$('#sortSeg button').forEach(x => x.classList.toggle('on', x === b)); draw(); };
+    draw();
+  });
+
+  // your bag: Jupiter's live price for any Solana coin, then every currency at today's rate
+  registry().then(reg => { const B8 = ['USD', 'EUR', 'JPY', 'GBP', 'TRY', 'NGN', 'INR', 'BRL'];
+    $('#bany').innerHTML = reg.currencies.map(c => `<option value="${c.code}">${c.code} · ${esc(c.name)}</option>`).join(''); $('#bany').value = 'ARS';
+    $('#bq').innerHTML = ['SOL', 'JUP', 'BONK', 'WIF', 'RAY'].map(t => `<button data-t="${t}">$${t}</button>`).join('');
+    let px = null, sym = '';
+    const show = () => { if (px == null) return; const n = Math.max(0, +$('#ba').value || 0), v = n * px;
+      $('#b8').innerHTML = B8.map(c => { const cur = reg.by[c]; return `<div><img src="${note(c)}" alt=""><span><b>${W.local(v * cur.perUsd, cur)}</b><small>${esc(cur.name)}</small></span></div>`; }).join('');
+      const a = reg.by[$('#bany').value]; $('#bout').innerHTML = `${W.local(v * a.perUsd, a)}<small>${num(n, 4)} $${esc(sym)} in ${esc(a.name)}</small>`; };
+    const find = async q => { const r = await fetch('https://lite-api.jup.ag/tokens/v2/search?query=' + encodeURIComponent(q)); if (!r.ok) throw new Error('net');
+      const arr = await r.json().then(j => Array.isArray(j) ? j : []), Q = q.toLowerCase();
+      return arr.find(x => x.id === q) || arr.filter(x => (x.symbol || '').toLowerCase() === Q).sort((a, b) => ((b.isVerified ? 1 : 0) - (a.isVerified ? 1 : 0)) || ((b.liquidity || 0) - (a.liquidity || 0)))[0] || null; };
+    const go = async () => { const q = $('#bm').value.trim().replace(/^\$/, ''), st = $('#bst'); if (!q) return; st.className = 'stat'; st.textContent = 'asking Jupiter…';
+      $$('#bq button').forEach(b => b.classList.toggle('on', b.dataset.t.toLowerCase() === q.toLowerCase()));
+      let t; try { t = await find(q); } catch (e) { st.className = 'stat err'; st.textContent = 'Couldn’t reach Jupiter just now. Try again in a moment.'; return; }
+      if (!t) { st.className = 'stat err'; st.textContent = 'Jupiter doesn’t know that coin. Paste its mint instead.'; return; }
+      if (!t.usdPrice) { st.className = 'stat err'; st.textContent = `Jupiter has no price for $${t.symbol || '?'} yet.`; return; }
+      px = +t.usdPrice; sym = t.symbol || '?'; $('#bimg').src = t.icon || note('USD');
+      $('#bsym').textContent = '$' + sym + (t.name ? ' · ' + t.name : ''); $('#bpx').textContent = '1 $' + sym + ' = ' + W.usd(px, px < .01 ? 8 : 4) + ' · live from Jupiter';
+      $('#bres').classList.add('on'); st.textContent = ''; show(); };
+    $('#bq').onclick = e => { const b = e.target.closest('button'); if (!b) return; $('#bm').value = b.dataset.t; go(); };
+    $('#bgo').onclick = go; $('#bm').addEventListener('keydown', e => { if (e.key === 'Enter') go(); }); $('#ba').oninput = show; $('#bany').onchange = show; go(); });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>WRLD</title>
+<meta name="description" content="Launch memecoins paired to real money. Pick one of 159 currencies; 1% of every trade fills that currency's reserve. On Raydium LaunchLab.">
+<meta name="theme-color" content="#0f1311">
+<link rel="icon" type="image/png" sizes="32x32" href="/fav-32.png">
+<link rel="icon" type="image/png" sizes="64x64" href="/fav-64.png">
+<link rel="apple-touch-icon" href="/fav-180.png">
+<meta property="og:title" content="WRLD">
+<meta property="og:description" content="Launch memecoins paired to real money. Pick one of 159 currencies; 1% of every trade fills that currency's reserve. On Raydium LaunchLab.">
+<meta property="og:image" content="https://wrld-money.vercel.app/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://wrld-money.vercel.app/og.png">
+<link rel="preload" href="/fonts/SpaceGrotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/wrld.css?v=33">
+<link rel="preload" href="/assets/land.json" as="fetch" crossorigin>
+</head>
+<body>
+<div class="intro" id="intro" aria-hidden="true"><canvas></canvas></div>
+<script>(() => { const n = performance.getEntriesByType ? performance.getEntriesByType('navigation')[0] : null, back = document.referrer && document.referrer.indexOf(location.origin) === 0 && !(n && n.type === 'reload');
+  if (back || matchMedia('(prefers-reduced-motion: reduce)').matches) document.getElementById('intro').remove(); else { window.WRLD_INTRO = true; document.documentElement.classList.add('intro-on'); } })();</script>
+<canvas id="rain" aria-hidden="true"></canvas>
+<nav class="nav"><div class="wrap in">
+  <a class="brand" href="/"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="19" y="13" width="38" height="24" rx="4.5" fill="#f2f1ec"/><rect x="8" y="24" width="40" height="25" rx="4.5" fill="#f2f1ec" stroke="#0f1311" stroke-width="3.2"/><circle cx="28" cy="36.5" r="8" fill="#0f1311"/><circle cx="28" cy="36.5" r="4.8" fill="none" stroke="#f2f1ec" stroke-width="1.5"/><ellipse cx="28" cy="36.5" rx="2" ry="4.8" fill="none" stroke="#f2f1ec" stroke-width="1.2"/><path d="M23.2 36.5h9.6" stroke="#f2f1ec" stroke-width="1.2"/><circle cx="13.5" cy="29.5" r="1.7" fill="#0f1311"/><circle cx="42.5" cy="43.5" r="1.7" fill="#0f1311"/></svg>WRLD</a>
+  <div class="links"><a href="/">Markets</a><a href="/#world">Live</a><a href="/#stables">Stablecoins</a><a href="/#map">Map</a><a href="/rates">Rates</a><a href="/reserve">Reserve</a><a href="/docs">Docs</a><a href="/brand">Brand</a><a href="https://x.com/" id="xlink" target="_blank" rel="noopener">X</a><a class="mlaunch" href="/launch">Launch a coin →</a></div>
+  <div class="sp"></div>
+  <button class="srch" id="srch" aria-label="Search currencies and pages"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span>Search</span><kbd>⌘K</kbd></button>
+  <a class="navsol" id="navSol" href="/#world" title="SOL, live from Jupiter"><i></i><b>SOL</b><span>—</span></a>
+  <a class="btn sm nl" href="/launch">Launch</a>
+  <button class="btn sm dark" data-connect>Connect</button>
+  <button class="menu" aria-label="Menu"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M2 5h14M2 9h14M2 13h14" stroke="#f2f1ec" stroke-width="1.6"/></svg></button>
+</div></nav>
+<script src="/assets/rain.js?v=33" defer></script>
+
+<main>
+  <canvas id="globe" aria-hidden="true"></canvas>
+  <header class="wrap hero2">
+    <span class="eb rv"><i class="dot"></i>The exchange is open<span class="hm"> · 159 currencies · Raydium LaunchLab</span></span>
+    <h1 class="flaphead" aria-label="Every currency on earth."><div class="flapline l1" id="fh1"></div><div class="flapline l2" id="fh2"></div></h1>
+    <div class="row">
+      <p class="lede rv" style="--d:1">Launch a memecoin paired to one of <b>159 real currencies</b>. <b>1% of every trade</b> fills that currency's reserve: real euros, francs and pounds on Solana, and dollars set aside for the rest, counted in their own notes.</p>
+      <div class="acts rv" style="--d:2;margin:0"><a class="btn" href="/launch">Launch a coin <span class="ar">→</span></a><a class="btn dark" href="/rates">See every rate</a></div>
+    </div>
+    <div class="card dep rv" style="--d:2" id="dep">
+      <div class="bt"><b>NOW TRADING · 1 USD =</b><span class="clock" aria-label="UTC time"><span class="flapline" id="ck1"></span><i>:</i><span class="flapline" id="ck2"></span><i>:</i><span class="flapline" id="ck3"></span><i style="font:500 11px var(--mono);letter-spacing:.1em">UTC</i></span></div>
+      <div class="dh"><span></span><span>Currency</span><span>Code</span><span class="r">1 USD =</span><span class="c5">Held as</span><span class="r c6">1 unit =</span><span class="r c7"></span></div>
+      <div id="depRows"></div>
+    </div>
+  </header>
+  <div class="ticker"><div class="run" id="tick"></div></div>
+
+  <div class="wrap">
+  <section class="sec" id="how">
+    <div class="head"><div><span class="eb"><i class="no">01</i>—<span>How it works</span></span><h2 style="margin-top:14px">Trade attention. <span>Stack real money.</span></h2>
+      <p>WRLD turns memecoin trading into a public reserve of the world's currencies. Four steps, all on-chain.</p></div><a class="btn dark sm" href="/docs">Read the docs →</a></div>
+    <div class="mech">
+      <div class="card machine rv"><div class="lab"><span class="eb">The exchange</span></div><canvas id="mach"></canvas></div>
+      <div class="steps">
+        <div class="card step rv" style="--d:1"><span class="k">01</span><div><h3>Pick a currency</h3><p>Choose one of 159, from the US dollar to the São Tomé dobra. The pairing is written into your coin's metadata, so it can't change.</p></div></div>
+        <div class="card step rv" style="--d:2"><span class="k">02</span><div><h3>Launch in one transaction</h3><p>Name, ticker, image and an optional dev buy. Your coin is created on Raydium LaunchLab and trades on a bonding curve.</p></div></div>
+        <div class="card step rv" style="--d:3"><span class="k">03</span><div><h3>Every trade pays 1%</h3><p>Each buy and sell on the curve pays a 1% fee. All of it belongs to your coin's currency.</p></div></div>
+        <div class="card step rv" style="--d:4"><span class="k">04</span><div><h3>The reserve grows</h3><p>Fees are claimed in rounds and swapped through Jupiter: into the real stablecoin where one trades on Solana, into USDC set aside for everything else.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec band" id="world">
+    <div class="head"><div><span class="eb"><i class="no">02</i>—<span>The world, live</span></span><h2 style="margin-top:14px">The dollar <span>against the world.</span></h2>
+      <p>A year of daily reference rates from the European Central Bank, and SOL priced live in every currency on WRLD.</p></div><span class="lchip" id="wChip"></span></div>
+    <div class="world" id="yr">
+      <div class="card wchart rv">
+        <div class="wtop"><div><span class="eb wcode">USD</span><b class="wn1">A year of the dollar</b></div><span class="wbig">—</span></div>
+        <p class="wsay">Reading a year of rates…</p>
+        <div class="wplot"><svg class="wsvg" viewBox="0 0 800 260" preserveAspectRatio="none" aria-hidden="true"></svg><div class="wx"></div></div>
+        <div class="wsrc mono"></div>
+      </div>
+      <div class="card wlist rv" style="--d:1"><div class="wlh"><span class="eb">12 months vs the dollar</span><div class="seg wseg"><button class="on" data-s="dn">Fell</button><button data-s="up">Rose</button></div></div><div class="wrows"></div></div>
+    </div>
+    <div class="card solcard rv" id="sol"><span class="eb">1 SOL =</span><div class="solf"><div class="flapline solv"></div><div class="flapline solc"></div></div><div class="solr"><b class="soln">—</b><small class="sols">Asking Jupiter…</small></div></div>
+  </section>
+
+  <section class="sec" id="stables">
+    <div class="head"><div><span class="eb"><i class="no">03</i>—<span>Real money on Solana</span></span><h2 style="margin-top:14px">Eight currencies, <span>held for real.</span></h2>
+      <p>Where a currency's own stablecoin trades on Solana, its reserve buys it. Each one priced live on Jupiter, against the day's reference rate.</p></div><span class="lchip" id="dChip"></span></div>
+    <div class="card desk rv"><div class="dkh"><span></span><span>Currency</span><span>Token</span><span class="r">Price</span><span>vs reference</span><span class="r">24h volume</span><span class="r">Liquidity</span><span class="r">Holders</span></div><div id="deskRows"></div></div>
+  </section>
+
+  <section class="sec band" id="map">
+    <div class="head"><div><span class="eb"><i class="no">04</i>—<span>The money map</span></span><h2 style="margin-top:14px">159 currencies. <span>One exchange.</span></h2>
+      <p>Every note on the map is a currency you can pair a coin with. Hover one for today's rate.</p></div></div>
+    <div class="card mapcard rv"><canvas id="mapCv"></canvas><div class="maptip" id="mapTip"></div>
+      <div class="legend"><span><i style="background:var(--gold)"></i>held as a real stablecoin</span><span><i style="background:var(--sage)"></i>held as USDC set aside</span><span>the arcs are illustrative</span></div></div>
+  </section>
+
+  <section class="sec" id="pair">
+    <div class="head"><div><span class="eb"><i class="no">05</i>—<span>Pair it</span></span><h2 style="margin-top:14px">Name it. Pair it. <span>Watch it stack.</span></h2>
+      <p>Type a ticker, pick a currency and a trading volume. This is your coin's card, and what 1% of that volume stacks in the reserve at today's rate.</p></div></div>
+    <div class="pairx">
+      <div class="card pctl rv">
+        <div class="field"><label>Ticker</label><div class="pref"><span>$</span><input class="inp" id="tryT" maxlength="10" placeholder="YOURCOIN" autocomplete="off" spellcheck="false"></div></div>
+        <div class="field"><label>Currency</label><select class="inp" id="tryC"></select></div>
+        <div class="qp" id="tryQ"></div>
+        <div class="vol"><div class="vrow"><span class="eb">Trading volume</span><b id="stVol">$250K</b></div><input class="range" type="range" id="stRange" min="0" max="1000" value="600" aria-label="Trading volume"><div class="vsc mono"><span>$1K</span><span>$10M</span></div></div>
+        <div class="out"><div><span>1% to the reserve</span><b id="stFee">—</b></div><div class="hl"><span>In its notes</span><b id="stLocal">—</b></div><div><span>Held as</span><b id="stHeld">—</b></div></div>
+        <div class="pbtn"><button class="btn dark sm" id="tryR">Surprise me</button><a class="btn sm" id="tryGo" href="/launch">Launch it <span class="ar">→</span></a></div>
+      </div>
+      <div class="pviz">
+        <div class="card pcard rv" style="--d:1"><div class="inner" id="tryCard"></div></div>
+        <div class="card pile rv" style="--d:2"><div class="cap"><span class="eb" id="stCap">The reserve</span><span class="pill" id="stNotes"></span></div><canvas id="pileCv"></canvas></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec band" id="markets">
+    <div class="head"><div><span class="eb"><i class="no">06</i>—<span>Markets</span></span><h2 style="margin-top:14px">Every coin, <span>paired to a currency.</span></h2></div>
+      <div class="seg" id="sortSeg"><button class="on" data-s="new">Newest</button><button data-s="mcap">Market cap</button><button data-s="vol">Volume</button><button data-s="grad">Graduating</button></div></div>
+    <div class="tools"><div class="seg" id="regSeg"></div></div>
+    <div class="grid" id="coins"></div>
+  </section>
+
+  <section class="sec" id="reserve">
+    <div class="head"><div><span class="eb"><i class="no">07</i>—<span>The reserve</span></span><h2 style="margin-top:14px">Every fee, <span>accounted for.</span></h2>
+      <p>One public wallet holds every currency. Each round is logged on-chain with the coin and the currency it came from.</p></div><a class="btn dark sm" href="/reserve">Explore the reserve →</a></div>
+    <div class="res">
+      <div class="card total rv"><div><span class="eb">Total in the reserve</span><div class="big" id="rTotal" style="margin-top:14px">—</div><p class="lede" style="font-size:15px" id="rNote">Reading the reserve wallet…</p></div>
+        <div class="kv"><div><b id="rDep">—</b><span>Deposits</span></div><div><b id="rCur">—</b><span>Currencies funded</span></div><div><b>8</b><span>Held as real tokens</span></div></div></div>
+      <div class="card hold rv" style="--d:1" id="rHold"></div>
+    </div>
+  </section>
+
+  <section class="sec band" id="proof">
+    <div class="head"><div><span class="eb"><i class="no">08</i>—<span>Fees and proof</span></span><h2 style="margin-top:14px">1% to the currency. <span>Every round on-chain.</span></h2></div><a class="btn dark sm" href="/docs">Read the docs →</a></div>
+    <div class="feeg">
+      <div class="card frc rv"><span class="eb">On a $100 buy of any WRLD coin</span>
+        <div class="fl"><span>Your coin</span><i></i><b data-to="98.75">$98.75</b></div>
+        <div class="fl hl"><span>Its currency's reserve · 1%</span><i></i><b data-to="1">$1.00</b></div>
+        <div class="fl"><span>Raydium protocol · 0.25%</span><i></i><b data-to="0.25">$0.25</b></div>
+        <div class="fx"><span>That $1.00 in its own notes, today</span><div class="fxf"><div class="flapline" id="feeV"></div><div class="flapline" id="feeC"></div></div></div></div>
+      <div class="facts">
+        <div class="card fct rv" style="--d:1"><b>Free to launch</b><span>You pay Solana network fees, about 0.02 SOL, and any dev buy you choose.</span></div>
+        <div class="card fct rv" style="--d:2"><b>85 SOL to graduate</b><span>The coin moves to a Raydium pool. 90% of its liquidity is burned, 10% locked with a fee key that pays the reserve.</span></div>
+        <div class="card fct rv" style="--d:3"><b>Split by volume</b><span>Each round, the fees are claimed and shared between coins by how much each one traded.</span></div>
+      </div>
+    </div>
+    <div class="vrf">
+      <div class="card rcpt rv"><span class="eb">Anatomy of a receipt</span>
+        <div class="memo" aria-label="wrld:s:CODE:MINT:LAMPORTS:USD cents:volume cents:TOKEN:AMOUNT"><span class="sg" style="--k:0">wrld:s</span><i>:</i><span class="sg" style="--k:1">CODE</span><i>:</i><span class="sg" style="--k:2">MINT</span><i>:</i><span class="sg" style="--k:3">LAMPORTS</span><i>:</i><span class="sg" style="--k:4">USD¢</span><i>:</i><span class="sg" style="--k:5">VOL¢</span><i>:</i><span class="sg" style="--k:6">TOKEN</span><i>:</i><span class="sg" style="--k:7">AMOUNT</span></div>
+        <div class="keys" id="keys"><div style="--k:0"><b>wrld:s</b><span>Marks a WRLD reserve receipt.</span></div><div style="--k:1"><b>CODE</b><span>The currency: TRY, EUR, NGN…</span></div><div style="--k:2"><b>MINT</b><span>The coin the fees came from.</span></div><div style="--k:3"><b>LAMPORTS</b><span>The SOL that went in.</span></div><div style="--k:4"><b>USD¢</b><span>That SOL in US cents.</span></div><div style="--k:5"><b>VOL¢</b><span>The coin’s trading volume this round.</span></div><div style="--k:6"><b>TOKEN</b><span>What it bought: EURC, VCHF, USDC…</span></div><div style="--k:7"><b>AMOUNT</b><span>How much of it.</span></div></div></div>
+      <div class="checks">
+        <a class="card chk rv" style="--d:1" href="/reserve"><b>A public reserve wallet</b><span>Every stablecoin and every dollar set aside lives in one wallet you can open on Solscan.</span><em>Open the reserve →</em></a>
+        <a class="card chk rv" style="--d:2" href="/reserve#deposits"><b>A receipt for every round</b><span>One memo per coin in this format, plus a 0 SOL tag so anyone can find them all.</span><em>See the deposits →</em></a>
+        <a class="card chk rv" style="--d:3" href="/rates"><b>Rates you can check</b><span>Reserves are counted in each currency's own notes at the day's reference rate.</span><em>See every rate →</em></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="close">
+    <div class="wall" id="wall"></div>
+    <h2>Pick a currency. <span>Launch in one transaction.</span></h2>
+    <p>Every trade on your coin from then on stacks a little more of it in the reserve.</p>
+    <a class="btn" href="/launch">Launch a coin <span class="ar">→</span></a>
+  </section>
+  </div>
+</main>
+<script src="/assets/wrld.js?v=33"></script>
+<script src="/assets/flap.js?v=33"></script>
+<script src="/assets/live.js?v=33"></script>
+<script src="/assets/at.js?v=33"></script>
+<script src="/assets/intro.js?v=33"></script>
+<script src="/assets/home.js?v=33"></script>
+<script src="/assets/globe.js?v=33"></script>
+</body>
+</html>

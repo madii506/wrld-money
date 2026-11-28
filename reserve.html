@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Reserve · WRLD</title>
+<meta name="description" content="Every coin's trading fees land here, for the currency it's paired with. Read live from the chain.">
+<meta name="theme-color" content="#0f1311">
+<link rel="icon" type="image/png" sizes="32x32" href="/fav-32.png">
+<link rel="icon" type="image/png" sizes="64x64" href="/fav-64.png">
+<link rel="apple-touch-icon" href="/fav-180.png">
+<meta property="og:title" content="Reserve · WRLD">
+<meta property="og:description" content="Every coin's trading fees land here, for the currency it's paired with. Read live from the chain.">
+<meta property="og:image" content="https://wrld-money.vercel.app/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://wrld-money.vercel.app/og.png">
+<link rel="preload" href="/fonts/SpaceGrotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/wrld.css?v=33">
+</head>
+<body>
+<canvas id="rain" aria-hidden="true"></canvas>
+<nav class="nav"><div class="wrap in">
+  <a class="brand" href="/"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="19" y="13" width="38" height="24" rx="4.5" fill="#f2f1ec"/><rect x="8" y="24" width="40" height="25" rx="4.5" fill="#f2f1ec" stroke="#0f1311" stroke-width="3.2"/><circle cx="28" cy="36.5" r="8" fill="#0f1311"/><circle cx="28" cy="36.5" r="4.8" fill="none" stroke="#f2f1ec" stroke-width="1.5"/><ellipse cx="28" cy="36.5" rx="2" ry="4.8" fill="none" stroke="#f2f1ec" stroke-width="1.2"/><path d="M23.2 36.5h9.6" stroke="#f2f1ec" stroke-width="1.2"/><circle cx="13.5" cy="29.5" r="1.7" fill="#0f1311"/><circle cx="42.5" cy="43.5" r="1.7" fill="#0f1311"/></svg>WRLD</a>
+  <div class="links"><a href="/">Markets</a><a href="/#world">Live</a><a href="/#stables">Stablecoins</a><a href="/#map">Map</a><a href="/rates">Rates</a><a href="/reserve">Reserve</a><a href="/docs">Docs</a><a href="/brand">Brand</a><a href="https://x.com/" id="xlink" target="_blank" rel="noopener">X</a><a class="mlaunch" href="/launch">Launch a coin →</a></div>
+  <div class="sp"></div>
+  <button class="srch" id="srch" aria-label="Search currencies and pages"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span>Search</span><kbd>⌘K</kbd></button>
+  <a class="navsol" id="navSol" href="/#world" title="SOL, live from Jupiter"><i></i><b>SOL</b><span>—</span></a>
+  <a class="btn sm nl" href="/launch">Launch</a>
+  <button class="btn sm dark" data-connect>Connect</button>
+  <button class="menu" aria-label="Menu"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M2 5h14M2 9h14M2 13h14" stroke="#f2f1ec" stroke-width="1.6"/></svg></button>
+</div></nav>
+<script src="/assets/rain.js?v=33" defer></script>
+
+<main class="wrap" style="padding-bottom:120px">
+  <div class="hero rhero" style="grid-template-columns:1.1fr .9fr;padding-top:56px">
+    <div><span class="eb"><i class="dot" id="liveDot"></i>Live on-chain</span><h1 style="margin-top:16px">The <span>Reserve</span></h1>
+      <p class="lede">Every coin's trading fees land here, for the currency it's paired with. Euros, francs, pounds, Singapore dollars, rand, reais, rupiah and dollars are held as their real stablecoins on Solana; the other 151 are held as USDC set aside for each one and counted in its own notes at today's rate.</p>
+      <div class="stack" id="hStack" style="margin-top:22px"></div></div>
+    <div class="card total"><div><span class="eb">Total value</span><div class="big" id="tot" style="margin-top:12px">—</div></div>
+      <div class="kv"><div><b>159</b><span>Currencies</span></div><div><b id="fund">—</b><span>Funded</span></div><div><b id="dep">—</b><span>Deposits</span></div></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap" id="wal"><span class="pill">reserve wallet opens with the launchpad</span></div></div>
+  </div>
+
+  <section class="sec" style="padding-top:70px" id="live"><div class="head"><div><span class="eb">Live on Jupiter</span><h2 style="margin-top:12px;font-size:clamp(28px,3.4vw,40px)">What the reserve buys, <span>priced right now.</span></h2><p>Every stablecoin the reserve holds, live on Solana and checked against the day's reference rate.</p></div><span class="lchip" id="dChip"></span></div>
+    <div class="card desk rv"><div class="dkh"><span></span><span>Currency</span><span>Token</span><span class="r">Price</span><span>vs reference</span><span class="r">24h volume</span><span class="r">Liquidity</span><span class="r">Holders</span></div><div id="deskRows"></div></div></section>
+
+  <section class="sec" style="padding-top:70px"><div class="head"><div><span class="eb">Held as real tokens</span><h2 style="margin-top:12px;font-size:clamp(28px,3.4vw,40px)">Real money, <span>on Solana.</span></h2><p>Bought with trading fees through Jupiter and kept in the reserve wallet.</p></div></div>
+    <div class="tokens" id="toks"></div></section>
+
+  <section class="sec" style="padding-top:70px"><div class="head"><div><span class="eb">Every currency</span><h2 style="margin-top:12px;font-size:clamp(28px,3.4vw,40px)">159 reserves, <span>in their own notes.</span></h2><p>USDC set aside for each currency, shown in that currency at today's reference rate.</p></div>
+      <div class="seg" id="regSeg"></div></div>
+    <div class="card tblwrap"><table class="tbl"><thead><tr><th>Currency</th><th>Held as</th><th class="r">1 USD =</th><th class="r">In its notes</th><th class="r">Value</th><th class="r">Coins · deposits</th></tr></thead><tbody id="rows"></tbody></table></div></section>
+
+  <section class="sec" style="padding-top:70px" id="deposits"><div class="head"><div><span class="eb">Deposits</span><h2 style="margin-top:12px;font-size:clamp(28px,3.4vw,40px)">Every round, <span>with its receipt.</span></h2><p>Each round writes one memo per coin to the chain. This list is read back from it.</p></div></div>
+    <div class="card tblwrap"><table class="tbl"><thead><tr><th>Time</th><th>Currency</th><th>From coin</th><th class="r">Fees in</th><th class="r">Added</th><th class="r">Tx</th></tr></thead><tbody id="deps"></tbody></table></div></section>
+</main>
+<script src="/assets/wrld.js?v=33"></script>
+<script src="/assets/flap.js?v=33"></script>
+<script src="/assets/live.js?v=33"></script>
+<script src="/assets/reserve.js?v=33"></script>
+<script>W.registry().then(reg => { W.live.desk(document.getElementById('deskRows'), reg); W.live.chip(document.getElementById('dChip')); });</script>
+</body>
+</html>
