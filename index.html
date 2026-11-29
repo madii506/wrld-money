@@ -17,6 +17,15 @@
 <link rel="preload" href="/fonts/SpaceGrotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/wrld.css?v=33">
 <link rel="preload" href="/assets/land.json" as="fetch" crossorigin>
+<style>
+.ca { display: inline-flex; align-items: center; gap: 10px; max-width: 100%; margin-top: 26px; padding: 6px 6px 6px 16px; border-radius: 999px; border: 1px solid var(--line2); background: var(--card); }
+.ca .cak { flex: none; font: 600 11px var(--mono); letter-spacing: .16em; color: var(--gold); }
+.ca code { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 500 13.5px var(--mono); color: var(--ink); cursor: pointer; }
+.ca .cacp, .ca .cal { flex: none; display: inline-flex; align-items: center; height: 34px; padding: 0 15px; border-radius: 999px; border: 0; background: var(--ink); color: #0d110f; font: 600 13.5px var(--sans); cursor: pointer; transition: transform .2s, background .2s; }
+.ca .cacp:hover, .ca .cal:hover { transform: translateY(-1px); }
+.ca .cal { background: var(--card2); color: var(--ink); border: 1px solid var(--line); }
+@media (max-width: 600px) { .ca { display: flex; } .ca code { font-size: 12px; } .ca .cal { display: none; } }
+</style>
 </head>
 <body>
 <div class="intro" id="intro" aria-hidden="true"><canvas></canvas></div>
@@ -44,6 +53,11 @@
       <p class="lede rv" style="--d:1">Launch a memecoin paired to one of <b>159 real currencies</b>. <b>1% of every trade</b> fills that currency's reserve: real euros, francs and pounds on Solana, and dollars set aside for the rest, counted in their own notes.</p>
       <div class="acts rv" style="--d:2;margin:0"><a class="btn" href="/launch">Launch a coin <span class="ar">→</span></a><a class="btn dark" href="/rates">See every rate</a></div>
     </div>
+    <div class="ca rv" style="--d:2"><span class="cak">CA</span><code id="caTxt" title="Click to copy">DUqf15tTmZ2wvdpg2pqqfrgKRG9ymcc84MjHpHtNo2a2</code><button class="cacp" id="caCopy" type="button">Copy</button><a class="cal" href="https://dexscreener.com/solana/DUqf15tTmZ2wvdpg2pqqfrgKRG9ymcc84MjHpHtNo2a2" target="_blank" rel="noopener">Chart ↗</a></div>
+    <script>(() => { const ca = 'DUqf15tTmZ2wvdpg2pqqfrgKRG9ymcc84MjHpHtNo2a2', b = document.getElementById('caCopy'), t = document.getElementById('caTxt');
+      const sel = () => { const r = document.createRange(); r.selectNodeContents(t); const g = getSelection(); g.removeAllRanges(); g.addRange(r); };
+      const copy = () => (navigator.clipboard ? navigator.clipboard.writeText(ca) : Promise.reject()).then(() => { b.textContent = 'Copied'; clearTimeout(copy.t); copy.t = setTimeout(() => b.textContent = 'Copy', 1600); }).catch(sel);
+      b.addEventListener('click', copy); t.addEventListener('click', copy); })();</script>
     <div class="card dep rv" style="--d:2" id="dep">
       <div class="bt"><b>NOW TRADING · 1 USD =</b><span class="clock" aria-label="UTC time"><span class="flapline" id="ck1"></span><i>:</i><span class="flapline" id="ck2"></span><i>:</i><span class="flapline" id="ck3"></span><i style="font:500 11px var(--mono);letter-spacing:.1em">UTC</i></span></div>
       <div class="dh"><span></span><span>Currency</span><span>Code</span><span class="r">1 USD =</span><span class="c5">Held as</span><span class="r c6">1 unit =</span><span class="r c7"></span></div>
